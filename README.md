@@ -1,94 +1,70 @@
-# Obsidian Sample Plugin
+# xxt magic (DeepSeek Translator + xxt 日程)
 
-This is a sample plugin for Obsidian (https://obsidian.md).
+一个 Obsidian 插件，提供：
+- 选中文本即时翻译（DeepSeek API 或本地 Qwen/Ollama）
+- 翻译历史与侧边「翻译助手」面板
+- xxt 日程：解析每日笔记中的 Work/Self 清单，按月/列表展示，时间线可点击跳转原笔记
+- 一键将日程导出为 ICS 日历文件
 
-This project uses TypeScript to provide type checking and documentation.
-The repo depends on the latest plugin API (obsidian.d.ts) in TypeScript Definition format, which contains TSDoc comments describing what it does.
-
-This sample plugin demonstrates some of the basic functionality the plugin API can do.
-- Adds a ribbon icon, which shows a Notice when clicked.
-- Adds a command "Open Sample Modal" which opens a Modal.
-- Adds a plugin setting tab to the settings page.
-- Registers a global click event and output 'click' to the console.
-- Registers a global interval which logs 'setInterval' to the console.
-
-## First time developing plugins?
-
-Quick starting guide for new plugin devs:
-
-- Check if [someone already developed a plugin for what you want](https://obsidian.md/plugins)! There might be an existing plugin similar enough that you can partner up with.
-- Make a copy of this repo as a template with the "Use this template" button (login to GitHub if you don't see it).
-- Clone your repo to a local development folder. For convenience, you can place this folder in your `.obsidian/plugins/your-plugin-name` folder.
-- Install NodeJS, then run `npm i` in the command line under your repo folder.
-- Run `npm run dev` to compile your plugin from `main.ts` to `main.js`.
-- Make changes to `main.ts` (or create new `.ts` files). Those changes should be automatically compiled into `main.js`.
-- Reload Obsidian to load the new version of your plugin.
-- Enable plugin in settings window.
-- For updates to the Obsidian API run `npm update` in the command line under your repo folder.
-
-## Releasing new releases
-
-- Update your `manifest.json` with your new version number, such as `1.0.1`, and the minimum Obsidian version required for your latest release.
-- Update your `versions.json` file with `"new-plugin-version": "minimum-obsidian-version"` so older versions of Obsidian can download an older version of your plugin that's compatible.
-- Create new GitHub release using your new version number as the "Tag version". Use the exact version number, don't include a prefix `v`. See here for an example: https://github.com/obsidianmd/obsidian-sample-plugin/releases
-- Upload the files `manifest.json`, `main.js`, `styles.css` as binary attachments. Note: The manifest.json file must be in two places, first the root path of your repository and also in the release.
-- Publish the release.
-
-> You can simplify the version bump process by running `npm version patch`, `npm version minor` or `npm version major` after updating `minAppVersion` manually in `manifest.json`.
-> The command will bump version in `manifest.json` and `package.json`, and add the entry for the new version to `versions.json`
-
-## Adding your plugin to the community plugin list
-
-- Check the [plugin guidelines](https://docs.obsidian.md/Plugins/Releasing/Plugin+guidelines).
-- Publish an initial version.
-- Make sure you have a `README.md` file in the root of your repo.
-- Make a pull request at https://github.com/obsidianmd/obsidian-releases to add your plugin.
-
-## How to use
-
-- Clone this repo.
-- Make sure your NodeJS is at least v16 (`node --version`).
-- `npm i` or `yarn` to install dependencies.
-- `npm run dev` to start compilation in watch mode.
-
-## Manually installing the plugin
-
-- Copy over `main.js`, `styles.css`, `manifest.json` to your vault `VaultFolder/.obsidian/plugins/your-plugin-id/`.
-
-## Improve code quality with eslint (optional)
-- [ESLint](https://eslint.org/) is a tool that analyzes your code to quickly find problems. You can run ESLint against your plugin to find common bugs and ways to improve your code. 
-- To use eslint with this project, make sure to install eslint from terminal:
-  - `npm install -g eslint`
-- To use eslint to analyze this project use this command:
-  - `eslint main.ts`
-  - eslint will then create a report with suggestions for code improvement by file and line number.
-- If your source code is in a folder, such as `src`, you can use eslint with this command to analyze all files in that folder:
-  - `eslint ./src/`
-
-## Funding URL
-
-You can include funding URLs where people who use your plugin can financially support it.
-
-The simple way is to set the `fundingUrl` field to your link in your `manifest.json` file:
-
-```json
-{
-    "fundingUrl": "https://buymeacoffee.com"
-}
+## 安装与构建
+```bash
+npm install
+npm run dev    # 开发模式，生成 main.js
+npm run build  # 严格类型检查并打包
 ```
+将 `main.js`、`manifest.json`、`styles.css` 复制到你的 Vault：`<vault>/.obsidian/plugins/deepseek-translator/`。
 
-If you have multiple URLs, you can also do:
+## 功能一览
+- 翻译：自动/手动翻译选中内容，智能检测中/英，内联气泡显示；状态栏一键切换自动模式；支持翻译历史查看、复制、清空、导出 Markdown。
+- 模型：可切换 DeepSeek API 或本地 Qwen（Ollama 兼容）；本地模型支持连接测试、列出可用模型。
+- 代码辅助：命令触发代码分析（Ctrl+Shift+A）与代码优化（Ctrl+Shift+O，删除冗余）。
+- xxt 日程：解析每日笔记中的 `## Work` / `## Self` 清单（全 Vault，或指定目录）；日历/列表切换，日期选择器快速跳转；任务状态 ✅/❌、分类、时间段展示；时间线点击可跳转原笔记并定位行；面板内可直接导出 ICS。
+- ICS 导出：按任务时间段/单点生成事件；单点使用默认时长；可配置默认开始时间、提醒、导出目录。
 
-```json
-{
-    "fundingUrl": {
-        "Buy Me a Coffee": "https://buymeacoffee.com",
-        "GitHub Sponsor": "https://github.com/sponsors",
-        "Patreon": "https://www.patreon.com/"
-    }
-}
+## 常用命令
+- Translate selected text
+- Translate editor selection
+- Switch translation direction (中↔英)
+- Quick translate (Ctrl+T)
+- Show translation history
+- Open translator panel （侧边栏「翻译助手」）
+- Open xxt Schedule （侧边栏「xxt 日程」）
+- Export study plan to ICS
+- Test Local Qwen Model Connection
+- List Available Local Models
+- Analyze Selected Code (Qwen with Thinking)（Ctrl+Shift+A）
+- Optimize Selected Code (Remove Redundant)（Ctrl+Shift+O）
+
+## 设置项
+### 翻译
+- DeepSeek API Key
+- Local Qwen：模型 URL / 名称 / 可选 API Key，连接测试、刷新模型列表
+- Source/Target Language
+- Auto Translate（选中文本自动翻译）
+- Show Shortcut（侧边栏图标）
+- Show Translator Panel（右侧翻译面板）
+
+### 学习计划
+- 事件开始时间：ICS 默认开始时间（HHmm 或 HHmmss，例如 0900/090000）
+- 提前提醒（分钟）：生成 VALARM，0 表示不提醒
+- 导出文件夹：ICS 保存路径（相对 Vault），留空则与源笔记同级
+- 默认持续时间：单点任务的默认时长（分钟），用于时间线与 ICS
+- 每日笔记目录：相对 Vault 的路径，留空则扫描整个 Vault；可点击“选择目录”在 Vault 内选取
+- 分类标题：要解析的二级标题列表，默认 Work,Self
+
+## 使用速览
+1) 翻译：选中文本 → 自动弹出气泡，或用命令/快捷键；状态栏可切换自动/手动。
+2) 查看历史：命令 “Show translation history” 或打开右侧「翻译助手」面板。
+3) xxt 日程：在设置中选每日笔记目录（不选则全 Vault）和分类（默认 Work/Self）→ 命令 “Open xxt Schedule” 打开侧栏；顶部按钮可切换日历/列表、跳转月份/指定日期、直接“导出 ICS”；点击时间线任务可跳转到原笔记行。
+4) 模型切换：在设置中选择 DeepSeek 或本地 Qwen，填入配置后可测试连接。
+
+### 日程 Markdown 示例（支持时间/状态/分类）
 ```
+## Work
+- [ ] 09:00-10:30 机器学习作业
+- [x] 14:30 ssc-databuss优化
 
-## API Documentation
-
-See https://github.com/obsidianmd/obsidian-api
+## Self
+- [ ] today todo             # 未写时间则用默认开始时间 + 默认持续时间
+- [x] 08:00 健身
+```
